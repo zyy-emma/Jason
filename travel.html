@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>認識台灣美景</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 區域快速導覽 */
+        .region-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0 24px;
+        }
+        .region-nav a {
+            padding: 6px 16px;
+            border-radius: 20px;
+            background-color: #e8f6f3;
+            color: #1e8449;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .region-nav a:hover {
+            background-color: #1e8449;
+            color: #fff;
+        }
+
+        /* 景點卡片排列 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .card-grid .card {
+            margin: 0;
+        }
+
+        /* 季節／時段標籤 */
+        .tag {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 2px 10px;
+            font-size: 14px;
+            color: #1a5276;
+            background-color: #eaf2f8;
+            border-radius: 12px;
+        }
+
+        .region-intro {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html">首頁</a>
+            <a href="table.html">班級課表</a>
+            <a href="form.html">興趣問卷</a>
+            <a href="gallery.html">我的相簿</a>
+            <a href="travel.html" class="active">台灣美景</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header id="top">
+            <h1>認識台灣美景</h1>
+            <p class="subtitle">從北到南、從高山到海岸，走訪台灣最美的風景</p>
+        </header>
+
+        <main>
+            <!-- 前言 -->
+            <section>
+                <h2>一座島，處處是風景</h2>
+                <p>
+                    台灣面積不大，卻有兩百多座海拔三千公尺以上的高山，
+                    東邊面向太平洋，南端有珊瑚礁海岸，離島還有特別的玄武岩地形。
+                    開車幾個小時，就能從海邊來到雲海之上。
+                </p>
+                <div class="region-nav">
+                    <a href="#north">北部</a>
+                    <a href="#central">中部</a>
+                    <a href="#south">南部</a>
+                    <a href="#east">東部</a>
+                    <a href="#islands">離島</a>
+                </div>
+            </section>
+
+            <!-- 北部 -->
+            <section id="north">
+                <h2>北部｜火山、山城與海岸</h2>
+                <p class="region-intro">離台北市區不遠，就能看到火山地形和奇特的海蝕景觀。</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>台北・陽明山國家公園</h3>
+                        <p>由火山活動形成的山區，可以近距離看到噴氣孔和硫磺結晶。春天有櫻花與竹子湖海芋，秋天則是滿山芒草。</p>
+                        <span class="tag">最佳季節：春、秋</span>
+                    </div>
+                    <div class="card">
+                        <h3>新北・九份老街</h3>
+                        <p>依山而建的山城，過去因採金而繁榮。石階窄巷掛滿紅燈籠，從高處可以眺望基隆山和海景。</p>
+                        <span class="tag">推薦時段：傍晚點燈後</span>
+                    </div>
+                    <div class="card">
+                        <h3>新北・野柳地質公園</h3>
+                        <p>長年受海浪與海風侵蝕，形成蕈狀岩、薑石等奇特岩石，其中最有名的就是「女王頭」。</p>
+                        <span class="tag">推薦時段：清晨遊客較少</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 中部 -->
+            <section id="central">
+                <h2>中部｜湖泊與高山</h2>
+                <p class="region-intro">台灣的高山大多集中在中部，雲海、日出和星空都很精彩。</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>南投・日月潭</h3>
+                        <p>台灣最美麗的高山湖泊，清晨的湖面經常雲霧繚繞。可以騎自行車環湖、搭船遊湖，或搭纜車從空中俯瞰整片湖景。</p>
+                        <span class="tag">最佳季節：四季皆宜</span>
+                    </div>
+                    <div class="card">
+                        <h3>南投・合歡山</h3>
+                        <p>武嶺海拔 3,275 公尺，是台灣公路的最高點。初夏高山杜鵑盛開，夜晚光害少，是觀星的熱門地點，寒流來時偶爾還會下雪。</p>
+                        <span class="tag">最佳季節：初夏、冬季</span>
+                    </div>
+                    <div class="card">
+                        <h3>嘉義・阿里山</h3>
+                        <p>以日出、雲海、晚霞、森林與高山鐵路「五奇」聞名，是許多人心中的經典台灣風景。春天還有櫻花季。</p>
+                        <span class="tag">最佳季節：春（櫻花）</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 南部 -->
+            <section id="south">
+                <h2>南部｜古城與陽光海岸</h2>
+                <p class="region-intro">陽光充足、步調悠閒，有歷史古蹟也有熱帶海灘。</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>台南・安平古堡</h3>
+                        <p>荷蘭人在 17 世紀建造的城堡遺跡，是台灣歷史最悠久的城堡之一。逛完古堡可以走走安平老街，再到海邊看夕陽。</p>
+                        <span class="tag">推薦時段：傍晚看夕陽</span>
+                    </div>
+                    <div class="card">
+                        <h3>屏東・墾丁國家公園</h3>
+                        <p>位在台灣最南端，有珊瑚礁海岸和白沙灘。鵝鑾鼻燈塔、龍磐公園都是看海的好地方，夏天很適合玩水和浮潛。</p>
+                        <span class="tag">最佳季節：夏</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 東部 -->
+            <section id="east">
+                <h2>東部｜峽谷、縱谷與太平洋</h2>
+                <p class="region-intro">山與海靠得最近的地方，風景開闊，步調也最慢。</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>花蓮・太魯閣國家公園</h3>
+                        <p>立霧溪切穿大理石岩層，形成壯觀的峽谷地形。部分步道曾因 2024 年地震受損封閉，出發前請先查詢國家公園的最新公告。</p>
+                        <span class="tag">最佳季節：春、秋</span>
+                    </div>
+                    <div class="card">
+                        <h3>花蓮・鯉魚潭</h3>
+                        <p>湖面寬廣平靜，傍晚時分的水光倒影特別迷人，適合悠閒散步或划船。</p>
+                        <span class="tag">推薦時段：傍晚</span>
+                    </div>
+                    <div class="card">
+                        <h3>台東・三仙台</h3>
+                        <p>著名的八拱跨海步橋連接離岸小島，是台東必訪的海岸地標，也是看太平洋日出的熱門地點。</p>
+                        <span class="tag">推薦時段：清晨日出</span>
+                    </div>
+                    <div class="card">
+                        <h3>台東・池上伯朗大道</h3>
+                        <p>筆直的道路穿過一望無際的稻田，沒有電線桿遮擋視野，兩側是中央山脈和海岸山脈，最適合騎單車慢慢欣賞。</p>
+                        <span class="tag">推薦：騎單車穿越稻田</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 離島 -->
+            <section id="islands">
+                <h2>離島｜玄武岩與海底溫泉</h2>
+                <p class="region-intro">搭船或搭飛機前往，能看到本島少見的地形與海景。</p>
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>澎湖・七美雙心石滬</h3>
+                        <p>先民用玄武岩和珊瑚礁堆成的捕魚設施，兩個相連的愛心形狀已成為澎湖最具代表性的畫面。</p>
+                        <span class="tag">推薦：退潮時最清楚</span>
+                    </div>
+                    <div class="card">
+                        <h3>綠島・朝日溫泉</h3>
+                        <p>世界上少見的海底溫泉，泡在溫泉池裡就能看到海上日出。島上的海水清澈，也很適合浮潛看珊瑚。</p>
+                        <span class="tag">推薦時段：清晨泡湯看日出</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 旅遊小提醒 -->
+            <section>
+                <h2>出發前的小提醒</h2>
+                <div style="background-color:#fef9e7;padding:14px 18px;border-left:5px solid #f39c12;border-radius:0 6px 6px 0;">
+                    山區天氣變化快，記得帶件保暖外套；到海邊玩水要留意潮汐和浪況。
+                    颱風季（約 7～10 月）出遊前，請先查看氣象預報。
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>認識台灣美景 ・ 從北到南的旅行筆記</p>
+            <p><a href="#top">↑ 回到頂端</a>　<a href="index.html">← 返回自我介紹首頁</a></p>
+        </footer>
+    </div>
+
+</body>
+</html>

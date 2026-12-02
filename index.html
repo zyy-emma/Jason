@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人自我介紹</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .video-list {
+            display: grid;
+            gap: 20px;
+            margin-top: 12px;
+        }
+        .video-card {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 14px;
+            box-shadow: 0 4px 14px rgba(102,126,234,0.08);
+        }
+        .video-card h3 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            color: #5a67d8;
+        }
+        .video-card video {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            background: #000;
+        }
+        .video-empty {
+            color: #a0aec0;
+            font-size: 14px;
+            padding: 12px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html" class="active">首頁</a>
+            <a href="table.html">班級課表</a>
+            <a href="form.html">興趣問卷</a>
+            <a href="gallery.html">我的相簿</a>
+            <a href="travel.html">台灣美景</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="avatar-box">
+                <img src="images/avatar.png" alt="我的個人頭像" class="avatar default"
+                     onerror="this.src='https://via.placeholder.com/140/667eea/ffffff?text=頭像'">
+                <img src="images/avatar-hover.jpg" alt="我的個人頭像" class="avatar hover"
+                     onerror="this.style.display='none'">
+            </div>
+            <h1>你好，我是某某人</h1>
+            <p class="subtitle">前端工程師 / 咖啡愛好者</p>
+        </header>
+
+        <section class="bio">
+            <h2>關於我</h2>
+            <p>我是一個熱愛寫程式、喜歡喝咖啡與到處探索科技新知的人。擁有扎實的網頁開發經驗，樂於接受各種新挑戰。</p>
+        </section>
+
+        <section class="education">
+            <h2>學歷</h2>
+            <ul>
+                <li><strong>國立嘉義大學</strong> - 教育系 學士 (2026 - ?)</li>
+            </ul>
+        </section>
+
+        <section class="experience">
+            <h2>工作經歷</h2>
+            <ul>
+                <li>
+                    <strong>老爸的兒子</strong>｜我家公司 (2008 - 至今)<br>
+                    <small>負責花老爸的錢。</small>
+                </li>
+                <li>
+                    <strong>網頁前端實習生</strong>｜創新數位工作室 (2022 - 2023)<br>
+                    <small>使用 HTML、CSS 與 JavaScript 協助客戶建置響應式官方網站。</small>
+                </li>
+            </ul>
+        </section>
+
+        <section class="hobbies">
+            <h2>我的興趣</h2>
+            <ul>
+                <li>手沖咖啡與品嚐各類咖啡豆</li>
+                <li>閱讀技術書籍與參與黑客松</li>
+                <li>假日戶外散步與日常攝影</li>
+            </ul>
+        </section>
+
+        <!-- 影片區：支援任意多支，檔名 video1.mp4、video2.mp4... -->
+        <section class="media">
+            <h2>我的影片</h2>
+            <p class="note">
+                操作：把影片放到 <code>media/</code>，命名為
+                <code>video1.mp4</code>、<code>video2.mp4</code>、<code>video3.mp4</code>…
+                （可依序一直加）
+            </p>
+            <div class="video-list" id="videoList">
+                <p class="video-empty" id="videoEmpty">目前尚未放入影片。</p>
+            </div>
+        </section>
+
+        <!-- 音樂 -->
+        <section class="media">
+            <h2>我的音樂</h2>
+            <audio src="media/bgm.mp3" controls preload="none"></audio>
+            <p class="note">操作：把音樂改名成 <code>bgm.mp3</code>，丟進 <code>media/</code> 即可。</p>
+        </section>
+
+        <footer>
+            <h2>聯絡方式</h2>
+            <p>📧 電子郵件：<a href="mailto:somebody@example.com">somebody@example.com</a></p>
+            <p>📞 電話：<a href="tel:+886912345678">+886 912-345-678</a></p>
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3659.8502576880137!2d120.48151267510596!3d23.46586527886558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e9458998f67a9%3A0x8b88d793e39e4d78!2z5ZyL56uL5ZiJ576p5aSn5a24!5e0!3m2!1szh-TW!2stw!4v1792556831338!5m2!1szh-TW!2stw"
+                width="100%" height="350" style="border:0;"
+                allowfullscreen="" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+            <p style="margin-top:20px;">© 2026 我的自我介紹網站 · 適合放上 GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script>
+        // 自動載入 media/video1.mp4、video2.mp4...
+        // 遇到第一個不存在的編號就停止，避免大量 404 請求
+        (async function loadVideos() {
+            const list = document.getElementById("videoList");
+            const empty = document.getElementById("videoEmpty");
+            const max = 10;
+            let found = 0;
+
+            for (let i = 1; i <= max; i++) {
+                const src = `media/video${i}.mp4`;
+                const ok = await new Promise(resolve => {
+                    const v = document.createElement("video");
+                    v.preload = "metadata";
+                    v.onloadedmetadata = () => resolve(true);
+                    v.onerror = () => resolve(false);
+                    v.src = src;
+                });
+                if (!ok) break; // 中斷後不再往後探測
+
+                found++;
+                const card = document.createElement("div");
+                card.className = "video-card";
+                card.innerHTML = `
+                    <h3>影片 ${i}</h3>
+                    <video src="${src}" controls playsinline></video>
+                `;
+                list.appendChild(card);
+            }
+
+            if (found > 0) empty.style.display = "none";
+        })();
+    </script>
+</body>
+</html>

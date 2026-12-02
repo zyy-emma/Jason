@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的相簿集</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(102,126,234,0.4); }
+            50%      { box-shadow: 0 0 0 10px rgba(102,126,234,0); }
+        }
+
+        .album-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.5s 0.1s ease both;
+        }
+        .album-nav button {
+            border: none;
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .album-nav button:hover {
+            background: #dbe4ff;
+            transform: translateY(-2px);
+        }
+        .album-nav button.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 6px 16px rgba(102,126,234,0.35);
+            transform: translateY(-2px);
+        }
+        .album-nav button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .album-section {
+            display: none;
+            margin-bottom: 20px;
+        }
+        .album-section.active {
+            display: block;
+            animation: fadeUp 0.45s ease both;
+        }
+
+        .album-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        .album-header h2 {
+            margin: 0;
+            border-left: 5px solid #667eea;
+            padding-left: 12px;
+            color: #2980b9;
+            font-size: 22px;
+        }
+        .album-header .count {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            animation: pulse-glow 2.5s infinite;
+        }
+        .album-header .desc { color: #7f8c8d; font-size: 14px; }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 14px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f0f4ff;
+            aspect-ratio: 1 / 1;
+            cursor: pointer;
+            animation: scaleIn 0.45s ease both;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.35s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 16px 32px rgba(102,126,234,0.35);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.12); }
+        .gallery-item .num {
+            position: absolute;
+            top: 8px; left: 8px;
+            background: rgba(0,0,0,0.55);
+            color: white;
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+        .gallery-item::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+            background-size: 200% 100%;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .gallery-item:hover::after {
+            opacity: 1;
+            animation: shimmer 1s ease;
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .lightbox.show { display: flex; }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 78%;
+            border-radius: 12px;
+            box-shadow: 0 12px 50px rgba(0,0,0,0.6);
+            animation: scaleIn 0.35s ease;
+        }
+        .lightbox .caption { color: #eee; font-size: 15px; }
+
+        .loading, .no-photos, .hint {
+            text-align: center;
+            color: #a0aec0;
+            padding: 40px 20px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html">首頁</a>
+            <a href="table.html">班級課表</a>
+            <a href="form.html">興趣問卷</a>
+            <a href="gallery.html" class="active">我的相簿</a>
+            <a href="travel.html">台灣美景</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>我的相簿集</h1>
+        </header>
+
+        <div class="album-nav" id="albumNav"></div>
+        <div id="albumsContainer"></div>
+        <div class="hint" id="statusMsg">正在準備相簿…</div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg" src="" alt="放大照片">
+        <div class="caption" id="lightboxCaption"></div>
+    </div>
+
+    <script>
+        const ALBUMS = [
+            { title: "旅行回憶", folder: "travel",  description: "出去玩的精彩瞬間" },
+            { title: "美食記錄", folder: "food",    description: "吃過的好味道" },
+            { title: "日常生活", folder: "life",    description: "平常的小確幸" },
+            { title: "美麗風景", folder: "scenery", description: "眼前的好風光" },
+            { title: "我的寵物", folder: "pet",     description: "毛小孩的日常" },
+            { title: "朋友時光", folder: "friends", description: "和朋友的回憶" },
+            { title: "學校生活", folder: "campus",  description: "校園生活點滴" },
+            { title: "其他精彩", folder: "other",   description: "其他想分享的照片" }
+        ];
+
+        // 降低請求量：最多 15 張；缺 1 張就停止往後找
+        const MAX = 15;
+        const EXTS = ["jpg", "jpeg", "png", "webp", "gif"];
+
+        // 快取：避免重複探測
+        const cache = {};
+
+        function tryOne(folder, num) {
+            return new Promise(resolve => {
+                let i = 0;
+                (function next() {
+                    if (i >= EXTS.length) return resolve(null);
+                    const src = `images/gallery/${folder}/${num}.${EXTS[i]}`;
+                    const img = new Image();
+                    img.onload = () => resolve(src);
+                    img.onerror = () => { i++; next(); };
+                    img.src = src;
+                })();
+            });
+        }
+
+        // 依序載入，遇到第一個空號就停止（大幅減少 404）
+        async function loadImages(folder) {
+            if (cache[folder]) return cache[folder];
+            const list = [];
+            for (let n = 1; n <= MAX; n++) {
+                const src = await tryOne(folder, n);
+                if (!src) break;          // 連續命名中斷就停止
+                list.push(src);
+            }
+            cache[folder] = list;
+            return list;
+        }
+
+        // 只檢查有沒有第 1 張，用來決定標籤要不要顯示
+        async function hasFirstPhoto(folder) {
+            const src = await tryOne(folder, 1);
+            if (src) {
+                cache[folder] = cache[folder] || null; // 標記待完整載入
+            }
+            return !!src;
+        }
+
+        function renderSection(album, images) {
+            let section = document.getElementById("album-" + album.folder);
+            if (!section) {
+                section = document.createElement("section");
+                section.className = "album-section";
+                section.id = "album-" + album.folder;
+                section.dataset.folder = album.folder;
+                document.getElementById("albumsContainer").appendChild(section);
+            }
+
+            section.innerHTML = `
+                <div class="album-header">
+                    <h2>${album.title}</h2>
+                    <span class="count">${images.length} 張</span>
+                    <span class="desc">${album.description}</span>
+                </div>
+            `;
+
+            const grid = document.createElement("div");
+            grid.className = "gallery-grid";
+
+            images.forEach((src, idx) => {
+                const item = document.createElement("div");
+                item.className = "gallery-item";
+                item.style.animationDelay = (idx * 0.04) + "s";
+                item.innerHTML = `
+                    <span class="num">${idx + 1}</span>
+                    <img src="${src}" alt="${album.title} ${idx + 1}" loading="lazy">
+                `;
+                item.addEventListener("click", () => {
+                    document.getElementById("lightboxImg").src = src;
+                    document.getElementById("lightboxCaption").textContent =
+                        `${album.title}（第 ${idx + 1} 張）`;
+                    document.getElementById("lightbox").classList.add("show");
+                });
+                grid.appendChild(item);
+            });
+
+            section.appendChild(grid);
+            return section;
+        }
+
+        async function showAlbum(folder) {
+            document.querySelectorAll(".album-nav button").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.folder === folder);
+            });
+            document.querySelectorAll(".album-section").forEach(sec => {
+                sec.classList.remove("active");
+            });
+
+            const status = document.getElementById("statusMsg");
+            status.style.display = "block";
+            status.textContent = "載入中…";
+
+            const album = ALBUMS.find(a => a.folder === folder);
+            const images = await loadImages(folder);
+            const section = renderSection(album, images);
+            section.classList.add("active");
+
+            status.style.display = "none";
+        }
+
+        async function init() {
+            const nav = document.getElementById("albumNav");
+            const status = document.getElementById("statusMsg");
+            let firstFolder = null;
+
+            // 只檢查每本相簿的 1.jpg 是否存在（請求很少）
+            for (const album of ALBUMS) {
+                const ok = await hasFirstPhoto(album.folder);
+                if (!ok) continue;
+
+                if (!firstFolder) firstFolder = album.folder;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = album.title;
+                btn.dataset.folder = album.folder;
+                btn.addEventListener("click", () => showAlbum(album.folder));
+                nav.appendChild(btn);
+            }
+
+            if (!firstFolder) {
+                status.textContent = "目前還沒有任何照片。請把圖片放到 images/gallery/對應資料夾，並命名為 1.jpg、2.jpg…";
+                return;
+            }
+
+            // 預設只載入第一本有照片的相簿
+            await showAlbum(firstFolder);
+        }
+
+        document.getElementById("lightbox").addEventListener("click", function () {
+            this.classList.remove("show");
+        });
+
+        init();
+    </script>
+</body>
+</html>
